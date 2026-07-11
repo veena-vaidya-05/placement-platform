@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}Aptitude Hub{% endblock %}
+{% block content %}
+<h1>Aptitude Mastery Hub</h1>
+
+<div class="filter-row">
+    <a href="{{ url_for('aptitude') }}" class="chip {{ 'active' if not category }}">All</a>
+    <a href="{{ url_for('aptitude', category='quant') }}" class="chip {{ 'active' if category=='quant' }}">Quant</a>
+    <a href="{{ url_for('aptitude', category='logical') }}"
+        class="chip {{ 'active' if category=='logical' }}">Logical</a>
+    <a href="{{ url_for('aptitude', category='verbal') }}" class="chip {{ 'active' if category=='verbal' }}">Verbal</a>
+</div>
+
+<div id="timer" class="timer">05:00</div>
+
+<form id="aptitudeForm">
+    {% for q in questions %}
+    <div class="glass-panel q-block">
+        <span class="tag">{{ q.category }}</span>
+        <p>{{ loop.index }}. {{ q.question }}</p>
+        {% for opt in q.options %}
+        <label class="option">
+            <input type="radio" name="q{{ q.id }}" value="{{ opt }}">
+            {{ opt }}
+        </label>
+        {% endfor %}
+    </div>
+    {% endfor %}
+    <button type="submit" class="primary-btn">Submit Test</button>
+</form>
+
+<div id="result" class="glass-panel" style="display:none;"></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const questionIds = [{% for q in questions %}{ { q.id } }, {% endfor %}];
+
+    // countdown timer
+    let seconds = 300;
+    const timerEl = document.getElementById('timer');
+    const timerInterval = setInterval(() => {
+        seconds--;
+        const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+        const s = String(seconds % 60).padStart(2, '0');
+        timerEl.textContent = `${m}:${s}`;
+        if (seconds <= 60) timerEl.classList.add('warning');
+        if (seconds <= 0) { clearInterval(timerInterval); document.getElementById('aptitudeForm').requestSubmit(); }
+    }, 1000);
+
+    document.getElementById('aptitudeForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearInterval(timerInterval);
+        const answers = {};
+        questionIds.forEach(id => {
+            const selected = document.querySelector(`input[name="q${id}"]:checked`);
+            if (selected) answers[id] = selected.value;
+        });
+
+        const res = await fetch("{{ url_for('aptitude_submit') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ answers, question_ids: questionIds })
+        });
+        const data = await res.json();
+        const resultEl = document.getElementById('result');
+        resultEl.style.display = 'block';
+        resultEl.innerHTML = `<h2>Score: ${data.correct}/${data.total} (${data.score_pct}%)</h2>`;
+        resultEl.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+{% endblock %}

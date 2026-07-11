@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome, {{ user.name }} 👋</h1>
+<p class="muted">Here's where you left off.</p>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">XP</div>
+        <div class="stat-value">{{ user.xp }}</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Streak</div>
+        <div class="stat-value">🔥 {{ user.streak }} days</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Activities Logged</div>
+        <div class="stat-value">{{ logs|length }}</div>
+    </div>
+</div>
+
+<div class="quick-actions">
+    <a href="{{ url_for('interview') }}" class="action-card">Start Mock Interview</a>
+    <a href="{{ url_for('coding') }}" class="action-card">Solve Coding Problem</a>
+    <a href="{{ url_for('aptitude') }}" class="action-card">Take Aptitude Test</a>
+    <a href="{{ url_for('mentor') }}" class="action-card">Ask AI Mentor</a>
+</div>
+
+<h2>Recent Activity</h2>
+<div class="glass-panel">
+    {% if logs %}
+    <ul class="activity-list">
+        {% for log in logs %}
+        <li>
+            <span>{{ log.activity }}</span>
+            <span class="muted">{{ log.score or "" }}</span>
+            <span class="muted small">{{ log.created_at }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">No activity yet. Go start a session.</p>
+    {% endif %}
+</div>
+{% endblock %}

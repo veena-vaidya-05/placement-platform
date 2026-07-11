@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Resume / ATS Analyzer{% endblock %}
+{% block content %}
+<h1>Resume Deep-Dive & ATS Analysis</h1>
+<p class="muted">Upload a resume (.pdf, .docx, or .txt) and paste the job description to compare against.</p>
+
+<div class="glass-panel">
+    <form method="POST" action="{{ url_for('resume_analyze') }}" enctype="multipart/form-data">
+        <label>Resume file</label>
+        <div class="dropzone">
+            <input type="file" name="resume_file" id="resumeFile" accept=".pdf,.docx,.txt" required>
+            <span id="fileLabel">Drop a file here or click to browse</span>
+        </div>
+
+        <label>Job Description</label>
+        <textarea name="job_description" rows="8" placeholder="Paste the job description text here..."
+            required></textarea>
+
+        <button type="submit" class="primary-btn">Analyze</button>
+    </form>
+</div>
+
+{% if result %}
+<div class="glass-panel">
+    <h2>ATS Match Score</h2>
+    <div class="score-ring">{{ result.ats_score }}%</div>
+    <p>{{ result.recommendation }}</p>
+</div>
+
+<div class="glass-panel">
+    <h2>Missing / Underused Keywords</h2>
+    {% if result.missing_keywords %}
+    <div class="keyword-chips">
+        {% for kw in result.missing_keywords %}
+        <span class="chip">{{ kw }}</span>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="muted">No significant keyword gaps found.</p>
+    {% endif %}
+</div>
+
+<div class="glass-panel">
+    <h2>Formatting Flags</h2>
+    <ul>
+        {% for flag in result.formatting_flags %}
+        <li>{{ flag }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('resumeFile').addEventListener('change', (e) => {
+        const label = document.getElementById('fileLabel');
+        label.textContent = e.target.files[0]?.name || "Drop a file here or click to browse";
+    });
+</script>
+{% endblock %}

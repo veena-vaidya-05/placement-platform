@@ -1,0 +1,242 @@
+[
+    {
+        "id": 1,
+        "category": "quant",
+        "question": "A train 150m long crosses a pole in 15 seconds. What is its speed in km/hr?",
+        "options": [
+            "30",
+            "36",
+            "45",
+            "40"
+        ],
+        "answer": "36"
+    },
+    {
+        "id": 2,
+        "category": "quant",
+        "question": "If the cost price of 20 articles equals the selling price of 16 articles, what is the profit percent?",
+        "options": [
+            "20%",
+            "25%",
+            "16.6%",
+            "30%"
+        ],
+        "answer": "25%"
+    },
+    {
+        "id": 3,
+        "category": "quant",
+        "question": "What is the compound interest on ₹10,000 at 10% per annum for 2 years?",
+        "options": [
+            "₹2000",
+            "₹2100",
+            "₹1000",
+            "₹2200"
+        ],
+        "answer": "₹2100"
+    },
+    {
+        "id": 4,
+        "category": "quant",
+        "question": "A can do a piece of work in 10 days, B in 15 days. Working together, how many days will they take?",
+        "options": [
+            "5",
+            "6",
+            "8",
+            "12"
+        ],
+        "answer": "6"
+    },
+    {
+        "id": 5,
+        "category": "quant",
+        "question": "The average of 5 consecutive numbers is 15. What is the largest number?",
+        "options": [
+            "16",
+            "17",
+            "18",
+            "19"
+        ],
+        "answer": "17"
+    },
+    {
+        "id": 6,
+        "category": "logical",
+        "question": "Find the next number in the series: 2, 6, 12, 20, 30, ?",
+        "options": [
+            "40",
+            "42",
+            "44",
+            "36"
+        ],
+        "answer": "42"
+    },
+    {
+        "id": 7,
+        "category": "logical",
+        "question": "If CAT is coded as 3120, how is DOG coded using the same logic (A=1,B=2...)?",
+        "options": [
+            "4157",
+            "4715",
+            "4157",
+            "4517"
+        ],
+        "answer": "4157"
+    },
+    {
+        "id": 8,
+        "category": "logical",
+        "question": "Pointing to a photo, a man says, 'She is the daughter of my grandfather's only son.' How is the girl related to the man?",
+        "options": [
+            "Sister",
+            "Daughter",
+            "Niece",
+            "Cousin"
+        ],
+        "answer": "Sister"
+    },
+    {
+        "id": 9,
+        "category": "logical",
+        "question": "Statements: All pens are pencils. All pencils are erasers. Conclusion: All pens are erasers. Is this valid?",
+        "options": [
+            "Valid",
+            "Invalid",
+            "Cannot be determined",
+            "None"
+        ],
+        "answer": "Valid"
+    },
+    {
+        "id": 10,
+        "category": "logical",
+        "question": "Find the odd one out: 8, 27, 64, 100, 125",
+        "options": [
+            "8",
+            "27",
+            "100",
+            "125"
+        ],
+        "answer": "100"
+    },
+    {
+        "id": 11,
+        "category": "verbal",
+        "question": "Choose the correctly spelled word.",
+        "options": [
+            "Occassion",
+            "Occasion",
+            "Ocasion",
+            "Occaison"
+        ],
+        "answer": "Occasion"
+    },
+    {
+        "id": 12,
+        "category": "verbal",
+        "question": "Choose the synonym of 'Ephemeral'.",
+        "options": [
+            "Permanent",
+            "Fleeting",
+            "Solid",
+            "Ancient"
+        ],
+        "answer": "Fleeting"
+    },
+    {
+        "id": 13,
+        "category": "verbal",
+        "question": "Choose the antonym of 'Benevolent'.",
+        "options": [
+            "Kind",
+            "Malevolent",
+            "Generous",
+            "Gentle"
+        ],
+        "answer": "Malevolent"
+    },
+    {
+        "id": 14,
+        "category": "verbal",
+        "question": "Fill in the blank: She has been working here ___ 2019.",
+        "options": [
+            "for",
+            "since",
+            "from",
+            "at"
+        ],
+        "answer": "since"
+    },
+    {
+        "id": 15,
+        "category": "verbal",
+        "question": "Identify the correctly punctuated sentence.",
+        "options": [
+            "Its a nice day.",
+            "It's a nice day.",
+            "Its' a nice day.",
+            "It is'a nice day."
+        ],
+        "answer": "It's a nice day."
+    },
+    {
+        "id": 16,
+        "category": "quant",
+        "question": "A sum of money doubles itself in 8 years at simple interest. What is the rate of interest?",
+        "options": [
+            "10%",
+            "12.5%",
+            "15%",
+            "8%"
+        ],
+        "answer": "12.5%"
+    },
+    {
+        "id": 17,
+        "category": "logical",
+        "question": "In a certain code, MONEY is written as NPOFZ. How is SALARY written?",
+        "options": [
+            "TBMBSZ",
+            "TBMBSZ",
+            "SBMBSZ",
+            "TAMBSZ"
+        ],
+        "answer": "TBMBSZ"
+    },
+    {
+        "id": 18,
+        "category": "quant",
+        "question": "What is the probability of getting a sum of 7 when two dice are thrown?",
+        "options": [
+            "1/6",
+            "1/12",
+            "1/9",
+            "1/8"
+        ],
+        "answer": "1/6"
+    },
+    {
+        "id": 19,
+        "category": "logical",
+        "question": "Complete the analogy: Doctor is to Hospital as Teacher is to ?",
+        "options": [
+            "Student",
+            "School",
+            "Book",
+            "Classroom"
+        ],
+        "answer": "School"
+    },
+    {
+        "id": 20,
+        "category": "verbal",
+        "question": "Choose the word that best completes: The negotiations were ___ because both sides refused to budge.",
+        "options": [
+            "fruitful",
+            "stagnant",
+            "swift",
+            "cordial"
+        ],
+        "answer": "stagnant"
+    }
+]

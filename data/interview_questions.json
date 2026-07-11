@@ -1,0 +1,102 @@
+[
+    {
+        "id": "i1",
+        "category": "behavioral",
+        "question": "Tell me about a time you disagreed with a teammate. How did you resolve it?"
+    },
+    {
+        "id": "i2",
+        "category": "behavioral",
+        "question": "Describe a project you're most proud of. What was your specific contribution?"
+    },
+    {
+        "id": "i3",
+        "category": "behavioral",
+        "question": "Tell me about a time you missed a deadline. What happened and what did you learn?"
+    },
+    {
+        "id": "i4",
+        "category": "behavioral",
+        "question": "How do you prioritize tasks when everything feels urgent?"
+    },
+    {
+        "id": "i5",
+        "category": "behavioral",
+        "question": "Describe a situation where you had to learn a new technology quickly."
+    },
+    {
+        "id": "i6",
+        "category": "technical",
+        "question": "Explain the difference between a process and a thread."
+    },
+    {
+        "id": "i7",
+        "category": "technical",
+        "question": "What happens when you type a URL into a browser and press Enter?"
+    },
+    {
+        "id": "i8",
+        "category": "technical",
+        "question": "How would you design a rate limiter for an API?"
+    },
+    {
+        "id": "i9",
+        "category": "technical",
+        "question": "Explain normalization in databases and give an example of when you'd denormalize."
+    },
+    {
+        "id": "i10",
+        "category": "technical",
+        "question": "What is the difference between supervised and unsupervised learning? Give one real example of each."
+    },
+    {
+        "id": "i11",
+        "category": "technical",
+        "question": "Explain overfitting and two concrete techniques to reduce it."
+    },
+    {
+        "id": "i12",
+        "category": "technical",
+        "question": "How does a hash map achieve average O(1) lookup? What causes it to degrade?"
+    },
+    {
+        "id": "i13",
+        "category": "hr",
+        "question": "Why do you want to work at this company specifically?"
+    },
+    {
+        "id": "i14",
+        "category": "hr",
+        "question": "Where do you see yourself in 3 years?"
+    },
+    {
+        "id": "i15",
+        "category": "hr",
+        "question": "What is your biggest weakness, and what are you doing about it?"
+    },
+    {
+        "id": "i16",
+        "category": "hr",
+        "question": "Why should we hire you over other candidates?"
+    },
+    {
+        "id": "i17",
+        "category": "system_design",
+        "question": "How would you design a URL shortener like bit.ly?"
+    },
+    {
+        "id": "i18",
+        "category": "system_design",
+        "question": "How would you design the backend for a notification system used by millions of users?"
+    },
+    {
+        "id": "i19",
+        "category": "system_design",
+        "question": "How would you scale a read-heavy application that currently uses a single database instance?"
+    },
+    {
+        "id": "i20",
+        "category": "technical",
+        "question": "Walk me through how you'd approach a multi-label image classification problem with limited labeled data."
+    }
+]

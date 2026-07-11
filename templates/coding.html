@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Coding Sandbox{% endblock %}
+{% block content %}
+<h1>Coding Sandbox</h1>
+
+<div class="filter-row">
+    <a href="{{ url_for('coding', difficulty='Easy') }}" class="chip {{ 'active' if difficulty=='Easy' }}">Easy</a>
+    <a href="{{ url_for('coding', difficulty='Medium') }}"
+        class="chip {{ 'active' if difficulty=='Medium' }}">Medium</a>
+    <a href="{{ url_for('coding', difficulty='Hard') }}" class="chip {{ 'active' if difficulty=='Hard' }}">Hard</a>
+</div>
+
+{% if question %}
+<div class="ide-layout">
+    <div class="glass-panel">
+        <h2>{{ question.title }}</h2>
+        <span class="tag">{{ question.difficulty }}</span>
+        <p>{{ question.description }}</p>
+        <p class="muted"><strong>Constraints:</strong> {{ question.constraints }}</p>
+        <h3>Test Cases</h3>
+        <ul>
+            {% for tc in question.test_cases %}
+            <li>Input: {{ tc.input }} → Output: {{ tc.output }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="glass-panel">
+        <select id="langSelect">
+            <option>Python</option>
+            <option>JavaScript</option>
+            <option>C++</option>
+            <option>Java</option>
+        </select>
+        <textarea id="codeArea" rows="16" spellcheck="false" placeholder="# Write your solution here"></textarea>
+        <button class="primary-btn" id="runBtn">Run (simulated)</button>
+        <div class="terminal" id="terminalOut">Ready.</div>
+    </div>
+</div>
+{% else %}
+<p class="muted">No question available for this difficulty yet.</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('runBtn')?.addEventListener('click', () => {
+        const term = document.getElementById('terminalOut');
+        term.textContent = "Running...";
+        setTimeout(() => {
+            term.textContent = "All sample test cases passed.\nRuntime: 42ms  |  Memory: 14.1MB";
+        }, 600);
+    });
+</script>
+{% endblock %}

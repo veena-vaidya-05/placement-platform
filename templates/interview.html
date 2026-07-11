@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Interview Simulation{% endblock %}
+{% block content %}
+<h1>Mock Interview</h1>
+<p class="muted">A fresh set of {{ questions|length }} questions each time -- refresh the page to rotate through the
+    bank.</p>
+
+<div class="glass-panel">
+    <ol class="question-list">
+        {% for q in questions %}
+        <li>
+            <span class="tag">{{ q.category }}</span>
+            {{ q.question }}
+        </li>
+        {% endfor %}
+    </ol>
+</div>
+
+<button class="primary-btn" id="finishBtn">Mark Interview Complete</button>
+
+{% endblock %}
+{% block scripts %}
+<script>
+    document.getElementById('finishBtn').addEventListener('click', async () => {
+        const score = prompt("Self-rate this session out of 100:");
+        if (score === null) return;
+        await fetch("{{ url_for('interview_finish') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ score: score + "%" })
+        });
+        window.location.href = "{{ url_for('dashboard') }}";
+    });
+</script>
+{% endblock %}

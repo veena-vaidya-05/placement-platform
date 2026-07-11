@@ -1,0 +1,213 @@
+{
+    "google": {
+        "name": "Google",
+        "coding_roadmap": [
+            "Master arrays, strings, hashmaps at speed -- Google loves clean O(n) solutions explained out loud",
+            "Graph/tree traversal (BFS/DFS) is asked disproportionately often",
+            "Practice writing bug-free code on a whiteboard/doc with no IDE autocomplete",
+            "Be ready to discuss time/space tradeoffs unprompted after solving"
+        ],
+        "aptitude_focus": [
+            "Logical reasoning under time pressure",
+            "Estimation / Fermi-style problems",
+            "Basic probability"
+        ],
+        "resume_tips": [
+            "Lead with impact metrics (%, scale, latency) not just tech stack lists",
+            "One flagship project explained in depth beats five one-liners",
+            "Open-source contributions or competitive programming ratings stand out here"
+        ],
+        "behavioral_framework": "Googleyness & Leadership -- expect questions on ambiguity, collaboration without authority, and how you handle being wrong. Use STAR but emphasize what you personally decided, not just team outcomes."
+    },
+    "microsoft": {
+        "name": "Microsoft",
+        "coding_roadmap": [
+            "DSA fundamentals: linked lists, trees, DP -- asked in a fairly classic style",
+            "System design lite for SDE-2+ roles (design a URL shortener, a chat feature)",
+            "Practice explaining your approach before coding -- MS interviewers weight communication heavily"
+        ],
+        "aptitude_focus": [
+            "Quantitative reasoning",
+            "Pattern recognition series"
+        ],
+        "resume_tips": [
+            "Highlight any .NET/Azure/C# exposure if relevant, but don't force it if your stack is different",
+            "Quantify collaboration: team size, cross-functional work"
+        ],
+        "behavioral_framework": "Growth mindset framing -- discuss failures as learning loops explicitly, not just outcomes."
+    },
+    "amazon": {
+        "name": "Amazon",
+        "coding_roadmap": [
+            "Heavy DSA: arrays, DP, graphs -- typically 2 rounds pure coding",
+            "Optimize relentlessly -- brute force first, then explicitly improve complexity",
+            "Expect a bar-raiser round combining coding + behavioral in one session"
+        ],
+        "aptitude_focus": [
+            "Data interpretation",
+            "Logical reasoning",
+            "Basic quant"
+        ],
+        "resume_tips": [
+            "Every bullet should map to a Leadership Principle implicitly (ownership, bias for action, dive deep)",
+            "Use numbers aggressively: users served, % improvement, cost/time saved"
+        ],
+        "behavioral_framework": "Leadership Principles (STAR-heavy) -- prepare 2-3 stories per principle (Ownership, Customer Obsession, Bias for Action, Dive Deep) in advance; they will ask multiple follow-ups probing depth."
+    },
+    "meta": {
+        "name": "Meta",
+        "coding_roadmap": [
+            "Fast, correct coding on medium-difficulty problems -- speed matters more than at Google",
+            "Practice explaining tradeoffs concisely, interviewers move fast",
+            "Product sense questions for some tracks -- 'how would you improve X feature' style"
+        ],
+        "aptitude_focus": [
+            "Quick logical reasoning",
+            "Data-driven decision making"
+        ],
+        "resume_tips": [
+            "Show impact at scale (millions of users/requests) if you have any such project",
+            "Concise bullets -- Meta resumes get very short scan time"
+        ],
+        "behavioral_framework": "Move fast + impact -- emphasize speed of execution and measurable outcomes over process."
+    },
+    "apple": {
+        "name": "Apple",
+        "coding_roadmap": [
+            "Strong fundamentals: OOP design, memory management concepts even if not C/C++ role",
+            "Attention to detail -- edge cases matter more here than raw speed",
+            "Be ready for deep dives into one project rather than breadth across many"
+        ],
+        "aptitude_focus": [
+            "Spatial/logical reasoning",
+            "Precision-oriented problem solving"
+        ],
+        "resume_tips": [
+            "Polish and precision in the resume itself reflects the culture -- no typos, tight formatting",
+            "Highlight craftsmanship: performance optimization, UX polish, attention to detail"
+        ],
+        "behavioral_framework": "Craft & secrecy-consciousness -- expect questions about handling ambiguity and protecting sensitive work; show discretion and ownership."
+    },
+    "nvidia": {
+        "name": "NVIDIA",
+        "coding_roadmap": [
+            "Systems + performance-oriented DSA: memory layout, cache behavior, parallelism basics",
+            "For ML roles: be fluent in why/when to use specific architectures, not just how to call APIs",
+            "C++ fundamentals if applying to core/driver teams"
+        ],
+        "aptitude_focus": [
+            "Quant reasoning",
+            "Basic physics/math for hardware-adjacent roles"
+        ],
+        "resume_tips": [
+            "GPU/parallel computing/CUDA exposure is a strong differentiator even at a toy-project level",
+            "For ML roles: be specific about model architectures and datasets used, not just 'built an ML model'"
+        ],
+        "behavioral_framework": "Technical depth over polish -- expect interviewers to push hard on 'why' at every layer of your answer."
+    },
+    "oracle": {
+        "name": "Oracle",
+        "coding_roadmap": [
+            "Standard DSA plus solid SQL/database fundamentals regardless of role",
+            "Practice normalization, indexing, and query optimization questions",
+            "OOP design questions are common for backend roles"
+        ],
+        "aptitude_focus": [
+            "Quant",
+            "Logical reasoning",
+            "Basic verbal"
+        ],
+        "resume_tips": [
+            "Database/SQL project experience is weighted heavily -- surface it even if it's a class project",
+            "Clear, traditional resume formatting is safer here than a highly stylized one"
+        ],
+        "behavioral_framework": "Structured STAR answers -- fairly traditional HR round, prepare standard 'why us / strengths-weaknesses' answers well."
+    },
+    "ibm": {
+        "name": "IBM",
+        "coding_roadmap": [
+            "DSA fundamentals plus awareness of cloud/AI concepts (even at a conceptual level)",
+            "Some roles test aptitude + coding in the same assessment window -- practice switching context fast"
+        ],
+        "aptitude_focus": [
+            "Quant",
+            "Logical reasoning",
+            "Verbal -- all three tested in initial screening"
+        ],
+        "resume_tips": [
+            "Certifications (cloud, AI, data) are looked upon favorably -- list them prominently if you have any",
+            "Show breadth: IBM values adaptability across domains"
+        ],
+        "behavioral_framework": "Values-based interviewing -- dedication, client focus, innovation; keep answers structured and fairly formal."
+    },
+    "infosys": {
+        "name": "Infosys",
+        "coding_roadmap": [
+            "Infosys' initial screening is aptitude-heavy -- coding rounds are usually simpler DSA/logic-building",
+            "Pseudocode-style problem solving is fine; focus on correctness over cleverness"
+        ],
+        "aptitude_focus": [
+            "Quant (heavy)",
+            "Logical reasoning (heavy)",
+            "Verbal",
+            "Pseudocode reasoning"
+        ],
+        "resume_tips": [
+            "Academic performance (CGPA) and certifications matter more here than at product companies",
+            "Keep it clean and traditional -- one page, standard sections"
+        ],
+        "behavioral_framework": "HR round is fairly standard -- strengths/weaknesses, willingness to relocate, why IT services."
+    },
+    "tcs": {
+        "name": "TCS",
+        "coding_roadmap": [
+            "TCS NQT/coding rounds are foundational -- loops, conditionals, basic data structures",
+            "Focus on getting the logic right and code that compiles cleanly over optimization"
+        ],
+        "aptitude_focus": [
+            "Quant (heavy)",
+            "Verbal",
+            "Logical reasoning"
+        ],
+        "resume_tips": [
+            "Emphasize academic consistency and any internship/training certificates",
+            "Simple, ATS-safe formatting -- avoid heavy graphics or columns"
+        ],
+        "behavioral_framework": "Managerial + HR rounds are conversational -- be ready to explain any resume line item in detail."
+    },
+    "accenture": {
+        "name": "Accenture",
+        "coding_roadmap": [
+            "Coding round tests basic programming logic, not deep DSA",
+            "Communication rounds test written English alongside technical logic"
+        ],
+        "aptitude_focus": [
+            "Quant",
+            "Logical reasoning",
+            "Verbal (essay/communication test included)"
+        ],
+        "resume_tips": [
+            "Highlight soft skills and any client-facing or team-lead experience explicitly",
+            "Keep formatting conservative and consistent"
+        ],
+        "behavioral_framework": "Communication-heavy HR round -- practice articulating answers clearly out loud, not just knowing the content."
+    },
+    "wipro": {
+        "name": "Wipro",
+        "coding_roadmap": [
+            "Wipro NLTH assessment: basic DSA + written communication + aptitude in one sitting",
+            "Practice time-boxing yourself across sections since the format is multi-part"
+        ],
+        "aptitude_focus": [
+            "Quant",
+            "Logical reasoning",
+            "Verbal ability",
+            "Written English essay"
+        ],
+        "resume_tips": [
+            "Keep it factual and complete -- education, projects, internships in standard order",
+            "Double check for grammar since a written assessment is part of their process"
+        ],
+        "behavioral_framework": "Standard HR round -- flexibility (shifts, relocation) and communication clarity are explicitly evaluated."
+    }
+}

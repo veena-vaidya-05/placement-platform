@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ company.name }} Prep{% endblock %}
+{% block content %}
+<a href="{{ url_for('companies') }}" class="muted small">&larr; Back to all companies</a>
+<h1>{{ company.name }} Preparation</h1>
+
+<div class="glass-panel">
+    <h2>Coding Roadmap</h2>
+    <ul>
+        {% for step in company.coding_roadmap %}
+        <li>{{ step }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('coding') }}" class="chip">Practice coding now</a>
+</div>
+
+<div class="glass-panel">
+    <h2>Target Aptitude Focus</h2>
+    <div class="keyword-chips">
+        {% for topic in company.aptitude_focus %}
+        <span class="chip">{{ topic }}</span>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('aptitude') }}" class="chip" style="margin-top:12px; display:inline-block;">Practice aptitude
+        now</a>
+</div>
+
+<div class="glass-panel">
+    <h2>Tailored Resume Suggestions</h2>
+    <ul>
+        {% for tip in company.resume_tips %}
+        <li>{{ tip }}</li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('resume') }}" class="chip">Analyze your resume</a>
+</div>
+
+<div class="glass-panel">
+    <h2>Behavioral Framework</h2>
+    <p>{{ company.behavioral_framework }}</p>
+</div>
+{% endblock %}

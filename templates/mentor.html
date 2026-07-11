@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}AI Mentor{% endblock %}
+{% block content %}
+<h1>AI Career Mentor</h1>
+
+<div class="chat-shell">
+    <div class="chat-window glass-panel" id="chatWindow">
+        {% if not chat_history %}
+        <div class="msg ai">Hi, I'm Aria. Ask me anything -- resume gaps, interview answers, a coding concept, your prep
+            plan.</div>
+        {% endif %}
+        {% for turn in chat_history %}
+        <div class="msg user">{{ turn.user }}</div>
+        <div class="msg ai">{{ turn.ai }}</div>
+        {% endfor %}
+    </div>
+    <form id="chatForm" class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Ask Aria something specific..." autocomplete="off" required>
+        <button type="submit" class="primary-btn">Send</button>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const chatWindow = document.getElementById('chatWindow');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+
+    function addMsg(text, cls) {
+        const div = document.createElement('div');
+        div.className = `msg ${cls}`;
+        div.textContent = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = chatInput.value.trim();
+        if (!message) return;
+        addMsg(message, 'user');
+        chatInput.value = '';
+        addMsg('Aria is typing...', 'ai typing');
+
+        const res = await fetch("{{ url_for('mentor_chat') }}", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message })
+        });
+        const data = await res.json();
+        document.querySelector('.msg.typing')?.remove();
+        addMsg(data.reply, 'ai');
+    });
+</script>
+{% endblock %}

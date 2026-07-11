@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Placement AI{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    {% if session.user_id %}
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">⚡ Placement<span>AI</span></div>
+            <nav>
+                <a href="{{ url_for('dashboard') }}"
+                    class="{{ 'active' if request.endpoint=='dashboard' }}">Dashboard</a>
+                <a href="{{ url_for('interview') }}" class="{{ 'active' if request.endpoint=='interview' }}">Interview
+                    Sim</a>
+                <a href="{{ url_for('coding') }}" class="{{ 'active' if request.endpoint=='coding' }}">Coding
+                    Sandbox</a>
+                <a href="{{ url_for('aptitude') }}" class="{{ 'active' if request.endpoint=='aptitude' }}">Aptitude
+                    Hub</a>
+                <a href="{{ url_for('resume') }}" class="{{ 'active' if request.endpoint=='resume' }}">Resume / ATS</a>
+                <a href="{{ url_for('companies') }}"
+                    class="{{ 'active' if request.endpoint in ['companies','company_detail'] }}">Companies</a>
+                <a href="{{ url_for('mentor') }}" class="{{ 'active' if request.endpoint=='mentor' }}">AI Mentor</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-chip">{{ session.user_name }}</div>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Log out</a>
+            </div>
+        </aside>
+        <main class="content">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, msg in messages %}
+            <div class="flash flash-{{ category }}">{{ msg }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    {% else %}
+    {% block auth_content %}{% endblock %}
+    {% endif %}
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

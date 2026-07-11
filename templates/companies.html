@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Company Prep{% endblock %}
+{% block content %}
+<h1>Company Preparation Grid</h1>
+<p class="muted">Pick a company for a tailored roadmap, aptitude focus, resume tips, and behavioral framework.</p>
+
+<div class="company-grid">
+    {% for slug, c in companies.items() %}
+    <a href="{{ url_for('company_detail', slug=slug) }}" class="company-card">
+        {{ c.name }}
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
